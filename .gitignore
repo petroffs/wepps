@@ -22,3 +22,4 @@
 /robots.txt
 !md5.conf
 **/environments/*
+/.docs/doctum-html/
