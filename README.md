@@ -18,7 +18,7 @@ Wepps — это гибкая платформа для создания сай�
 
 ### Требования
 
-- **PHP**: >= 8.1
+- **PHP**: >= 8.4
 - **MySQL**: >= 8.0 или MariaDB >= 10.6
 - **Веб-сервер**: Apache с mod_rewrite
 - **Расширения PHP**: PDO, PDO_MySQL, mbstring, gd (или imagick), memcached (опционально), curl, xml, zip, dom
@@ -26,11 +26,11 @@ Wepps — это гибкая платформа для создания сай�
 
 **Установка необходимых модулей PHP (Ubuntu/Debian):**
 ```bash
-sudo apt install php8.1-{curl,xml,mysql,mbstring,zip,gd,dom,memcached}
+sudo apt install php8.4-{curl,xml,mysql,mbstring,zip,gd,dom,memcached}
 sudo service apache2 restart
 
 # Для PHP-FPM:
-# sudo service php8.1-fpm restart
+# sudo service php8.4-fpm restart
 
 # Apache mod_rewrite:
 sudo a2enmod rewrite

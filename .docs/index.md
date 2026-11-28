@@ -124,7 +124,7 @@ php install.php
 
 ### Минимальные
 
-- PHP >= 8.1
+- PHP >= 8.4
 - MySQL >= 8.0 или MariaDB >= 10.6
 - Apache с mod_rewrite
 - 256 МБ RAM
@@ -132,7 +132,7 @@ php install.php
 
 ### Рекомендуемые
 
-- PHP >= 8.2
+- PHP >= 8.4
 - MySQL >= 8.0 или MariaDB >= 10.11
 - 512 МБ RAM
 - Memcached для кэширования
@@ -151,7 +151,7 @@ php install.php
 
 **Установка (Ubuntu/Debian):**
 ```bash
-sudo apt install php8.1-{curl,xml,mysql,mbstring,zip,gd,dom,memcached}
+sudo apt install php8.4-{curl,xml,mysql,mbstring,zip,gd,dom,memcached}
 sudo service apache2 restart
 ```
 
