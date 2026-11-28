@@ -34,10 +34,39 @@ if (!is_file(__DIR__ . '/packages/vendor/autoload.php')) {
         echo 'Неправильный путь к установщику' . PHP_EOL;
         exit();
     }
-    $dir = str_replace('\\', '/', __DIR__);
-    $message = "Необходимо выполнить composer install\nВыполните следующие команды:\ncd {$dir}/packages && php composer.phar self-update && php composer.phar install && cd ../\nПосле этого заново выполните php install.php";
-    echo $message;
-    exit();
+    // composer.phar входит в поставку (packages/composer.phar):
+    // обновляем его и загружаем зависимости автоматически, продолжая установку
+    $pkgDir = __DIR__ . '/packages';
+    $autoloadReady = false;
+    if (function_exists('exec') && function_exists('chdir')) {
+        $phpBin = escapeshellarg(defined('PHP_BINARY') && PHP_BINARY ? PHP_BINARY : 'php');
+        $prevDir = getcwd();
+        chdir($pkgDir);
+        // self-update — best effort: без сети или с запретом не критично, phar из поставки рабочий
+        @exec("{$phpBin} composer.phar self-update --no-interaction 2>&1", $outSu, $rcSu);
+        $outInstall = [];
+        $rcInstall = 1;
+        exec("{$phpBin} composer.phar install --no-interaction --no-progress 2>&1", $outInstall, $rcInstall);
+        chdir($prevDir ?: __DIR__);
+        $autoloadReady = is_file($pkgDir . '/vendor/autoload.php');
+        if ($autoloadReady) {
+            echo 'composer install: зависимости загружены' . PHP_EOL;
+            foreach (array_slice($outInstall, -3) as $line) {
+                echo $line . PHP_EOL;
+            }
+        } else {
+            echo 'composer install завершился с ошибкой (код ' . $rcInstall . '):' . PHP_EOL;
+            foreach (array_slice($outInstall, -10) as $line) {
+                echo $line . PHP_EOL;
+            }
+        }
+    }
+    if (!$autoloadReady) {
+        $dir = str_replace('\\', '/', __DIR__);
+        $message = "Необходимо выполнить composer install\nВыполните следующие команды:\ncd {$dir}/packages && php composer.phar self-update && php composer.phar install && cd ../\nПосле этого заново выполните php install.php";
+        echo $message;
+        exit();
+    }
 }
 
 require_once __DIR__ . '/config.php';
